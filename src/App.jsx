@@ -1,54 +1,53 @@
 import './App.css'
-import { useState } from "react";
 import "./theme.css";
+import { useReducer } from 'react';
 import { FaRegSun, FaMoon } from "react-icons/fa6";
 
+const initialScore = {field: "React" , level: "mid", count: 0 , theme :"light"}
+
+const reducer = (state, action) => {
+  switch (action.type) {
+    case "CHANGE_FEILD":
+      return { ...state, field: action.newValue};
+
+    default:
+      return state;
+  }
+};
 function App() {
-    const [field, setField] = useState("react");
-    const [level, setLevel] = useState("senior");
-    const [counter, setcounter] = useState(0);
-      const [theme, setTheme] = useState("dark");
+  // const [score, dispatch] = useReducer(reducer, initialScore);
+  const [Data, dispatch] = useReducer(reducer, initialScore);
+
   return (
-    <div className={`App ${theme}`}>
-    
-        <h1>My field is {field}</h1>
-        <button onClick={() => {
-          setField("Angular")
-        }
-        }>change field</button>
-        <br/>
-        <br/>
-        <h1>I am a {level}</h1>
-        <button onClick={() => {
-          setLevel("mid")
-        }
-        }>change level</button>
-        <br/>
-        <br/>
-        <button onClick={() => {
-          setcounter(counter+10)
-        }
-        }>Counter {counter}</button>
-        <br/>
+    <div className={`App ${Data.theme}`}>
+<h1>My field is {Data.field}</h1>
+<button onClick={() => {
+  //  dispatch({ type: "INCREASE", id: player.id });
+    dispatch({ type: "CHANGE_FEILD", newValue: "Angular" });
+}
+}>change field </button>
+<br/><br/>
+<h1>My level is {Data.level} </h1>
+<button>change level</button>
+<br/><br/>
+<button>Counter {Data.count}</button>
+
+
+<br/>
         <br/>
         <div>
-          <button onClick={() => {  setTheme("light")}}
+          <button 
           style={{marginRight: "40px"}}>Light</button>
-          <button onClick={() => { setTheme("dark") }  }
+          <button
           style={{marginRight: "40px"}}>Dark</button>
-            <button onClick={() => {
-            setTheme("pink")
-          }
-          }>Pink</button>
+            <button >Pink</button>
         </div>
         <div>
-          <button style={{marginTop: "30px"}}
-          onClick={() => {
-            setTheme(theme === "dark" ? "light" : "dark")
-          }
-          }> {theme === "dark" ? <FaRegSun /> : <FaMoon/>}
+          <button style={{marginTop: "30px"}}> 
+             <FaRegSun />  <FaMoon/>
           </button>
         </div>
+
     </div>
   )
 }
