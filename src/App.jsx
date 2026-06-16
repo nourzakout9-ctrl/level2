@@ -1,14 +1,20 @@
-import './App.css'
+import "./App.css";
 import "./theme.css";
-import { useReducer } from 'react';
+import { useReducer } from "react";
 import { FaRegSun, FaMoon } from "react-icons/fa6";
 
-const initialScore = {field: "React" , level: "mid", count: 0 , theme :"light"}
+const initialScore = { field: "React", level: "mid", count: 0, theme: "light" };
 
 const reducer = (state, action) => {
   switch (action.type) {
     case "CHANGE_FEILD":
-      return { ...state, field: action.newValue};
+      return { ...state, field: action.newValue };
+    case "CHANGE_LEVEL":
+      return { ...state, level: action.newValue };
+    case "CHANGE_COUNTER":
+      return { ...state, count: action.newValue };
+    case "CHANGE_Theme":
+      return { ...state, theme: action.newValue };
 
     default:
       return state;
@@ -20,36 +26,71 @@ function App() {
 
   return (
     <div className={`App ${Data.theme}`}>
-<h1>My field is {Data.field}</h1>
-<button onClick={() => {
-  //  dispatch({ type: "INCREASE", id: player.id });
-    dispatch({ type: "CHANGE_FEILD", newValue: "Angular" });
-}
-}>change field </button>
-<br/><br/>
-<h1>My level is {Data.level} </h1>
-<button>change level</button>
-<br/><br/>
-<button>Counter {Data.count}</button>
+      <h1>My field is {Data.field}</h1>
+      <button
+        onClick={() => {
+          dispatch({ type: "CHANGE_FEILD", newValue: "Angular" });
+        }}
+      >
+        change field{" "}
+      </button>
+      <br />
+      <br />
+      <h1>My level is {Data.level} </h1>
+      <button
+        onClick={() => {
+          dispatch({ type: "CHANGE_LEVEL", newValue: "Senior" });
+        }}
+      >
+        change level
+      </button>
+      <br />
+      <br />
+      <button
+        onClick={() => {
+          dispatch({ type: "CHANGE_COUNTER", newValue: Data.count + 10 });
+        }}
+      >
+        Counter {Data.count}
+      </button>
 
-
-<br/>
-        <br/>
-        <div>
-          <button 
-          style={{marginRight: "40px"}}>Light</button>
-          <button
-          style={{marginRight: "40px"}}>Dark</button>
-            <button >Pink</button>
-        </div>
-        <div>
-          <button style={{marginTop: "30px"}}> 
-             <FaRegSun />  <FaMoon/>
-          </button>
-        </div>
-
+      <br />
+      <br />
+      <div>
+        <button
+          style={{ marginRight: "40px" }}
+          onClick={() => {
+            dispatch({ type: "CHANGE_Theme", newValue: "light" });
+          }}
+        >
+          Light
+        </button>
+        <button
+          style={{ marginRight: "40px" }}
+          onClick={() => {
+            dispatch({ type: "CHANGE_Theme", newValue: "dark" });
+          }}
+        >
+          Dark
+        </button>
+        <button
+          onClick={() => {
+            dispatch({ type: "CHANGE_Theme", newValue: "pink" });
+          }}
+        >
+          Pink
+        </button>
+      </div>
+      <div>
+        <button style={{ marginTop: "30px" }}
+          onClick={() => {
+            dispatch({ type: "CHANGE_Theme", newValue: Data.theme === "light" ? "dark" : "light"});
+          }}> {Data.theme === "light" ? <FaMoon /> : <FaRegSun />}
+           
+        </button>
+      </div>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
