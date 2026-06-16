@@ -2,6 +2,7 @@ import "./App.css";
 import "./theme.css";
 import { useReducer } from "react";
 import { FaRegSun, FaMoon } from "react-icons/fa6";
+import { Link } from "react-router-dom";
 
 const initialScore = { field: "React", level: "mid", count: 0, theme: "light" };
 
@@ -89,6 +90,7 @@ function App() {
            
         </button>
       </div>
+      <button style={{ marginTop: "30px" }}><Link to = "/Home">Go to Home page</Link></button>
     </div>
   );
 }
