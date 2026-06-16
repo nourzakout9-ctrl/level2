@@ -1,16 +1,22 @@
 import './App.css'
+import { useState } from "react";
 
 function App() {
-  let field = "react"
-  const changeField = () => {
-    console.log("hiiii")
-    field = "Angular"
-  }
-  
+    const [field, setField] = useState("react");
+    const [level, setLevel] = useState("senior");
   return (
     <>
+    
         <h1>My field is {field}</h1>
-        <button onClick={changeField}>change field</button>
+        <button onClick={() => {
+          setField("Angular")
+        }
+        }>change field</button>
+        <h1>I am a {level}</h1>
+        <button onClick={() => {
+          setLevel("mid")
+        }
+        }>change level</button>
     </>
   )
 }
